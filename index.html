@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свой отдел продаж NovaSkill</title>
+<meta name="claude:search" content="Интерактивный лендинг-отчёт для коммерческого директора условной EdTech-компании NovaSkill: стоит ли заменить аутсорсинговый отдел продаж собственной командой. Переключатели периода и воронки, калькулятор числа менеджеров в смену, кнопка с итоговой рекомендацией. Светлая и тёмная тема, данные июнь-август 2026 условные.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Палитра: глубокий зелёный (тёплые контакты, основной акцент), индиго (горячие заявки), статусы отдельно.
+   Композиция: одна колонка, секции разделены линиями, вывод в первом экране. */
+:root{
+  --bg:#F2F4F1; --card:#FFFFFF; --ink:#17231F; --mute:#566761; --line:#D8DFDA;
+  --accent:#0E6B5E; --accent-soft:#DDEEE9; --hot:#4A4AA8; --hot-soft:#E5E5F6;
+  --bad:#B3261E; --bad-soft:#FBE6E4; --ok:#1B7A47; --ok-soft:#DFF1E6; --info:#2B5BA8; --info-soft:#E1EAF7;
+  --font:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Unbounded","Onest",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1715; --card:#17221F; --ink:#E8EFEC; --mute:#9DB0A8; --line:#2B3A35;
+  --accent:#4CC2AE; --accent-soft:#1B3A34; --hot:#A3A3F2; --hot-soft:#2A2A52;
+  --bad:#FF9188; --bad-soft:#3F1F1D; --ok:#74D69E; --ok-soft:#173824; --info:#92B8F4; --info-soft:#1B2D4A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0F1715; --card:#17221F; --ink:#E8EFEC; --mute:#9DB0A8; --line:#2B3A35;
+  --accent:#4CC2AE; --accent-soft:#1B3A34; --hot:#A3A3F2; --hot-soft:#2A2A52;
+  --bad:#FF9188; --bad-soft:#3F1F1D; --ok:#74D69E; --ok-soft:#173824; --info:#92B8F4; --info-soft:#1B2D4A; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:700;letter-spacing:.01em}
+.brand small{font-weight:500;color:var(--mute);margin-left:8px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--mute);min-height:36px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#08201B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#08201B}}
+.bar .lbl{color:var(--mute);font-size:14px;margin-right:8px}
+@media (max-width:480px){.brand small{display:none}.bar .lbl{display:none}.seg button{padding:7px 12px}}
+</style>
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">NovaSkill<small>отдел продаж, июнь–август 2026</small></div>
+    <div><span class="lbl">Период</span><div class="seg" role="group" aria-label="Период" id="periodSeg">
+      <button type="button" data-act="period" data-v="jun" aria-pressed="false">Июнь</button>
+      <button type="button" data-act="period" data-v="jul" aria-pressed="false">Июль</button>
+      <button type="button" data-act="period" data-v="aug" aria-pressed="true">Август</button>
+    </div></div>
+  </div>
+</header>
+
+<main>
+
+<style>
+.hero{padding:40px 0 36px}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,5.2vw,44px);line-height:1.12;letter-spacing:-.01em;max-width:18em}
+.hero .lead{margin-top:16px;font-size:clamp(16px,2.2vw,19px);color:var(--mute);max-width:46em;line-height:1.55}
+.hero .lead b{color:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tile .k{font-size:13px;color:var(--mute);line-height:1.3;min-height:34px}
+.tile .v{font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1.1;margin-top:6px}
+.tile .s{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.tile.hl{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;background:var(--accent);color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+:root[data-theme="dark"] .btn{color:#08201B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#08201B}}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.cta-row .hint{color:var(--mute);font-size:14px}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.tile .k{min-height:0}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <h1>Переходить на собственный отдел продаж</h1>
+    <p class="lead">Поток вырос почти вдвое, <b>две трети контактов приходят вечером</b>, а подрядчик отвечает за <b>8 ч 40 мин</b>. Начать лучше с собственного ядра, а пики запусков оставить подрядчику.</p>
+    <div class="tiles" id="heroTiles" aria-live="polite"></div>
+    <div class="cta-row">
+      <button type="button" class="btn" data-act="open-rec">Показать рекомендацию</button>
+      <span class="hint">Цифры в плитках меняются с периодом и настройками калькулятора ниже.</span>
+    </div>
+  </div>
+</section>
+
+<style>
+section.blk{padding:44px 0;border-top:1px solid var(--line)}
+.blk h2{font-family:var(--display);font-weight:500;font-size:clamp(20px,3.4vw,28px);line-height:1.2;max-width:22em}
+.blk .sub{margin-top:10px;color:var(--mute);max-width:46em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h3{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.panel h3 span{font-weight:500;color:var(--mute);font-size:13px}
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart text{fill:var(--ink);font-family:var(--font);font-size:13px}
+.chart .mo{fill:var(--mute);font-size:13px}
+.chart .base{stroke:var(--line);stroke-width:1}
+.chart .bar-g{cursor:pointer;outline:none}
+.chart .bar-g rect,.chart .bar-g path{transition:opacity .15s}
+.chart .bar-g:hover path,.chart .bar-g:focus-visible path{opacity:1!important}
+.chart .bar-g:focus-visible path{stroke:var(--ink);stroke-width:2}
+.chart .val{font-weight:700;font-size:15px}
+.launch{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.launch .tile .v{font-size:clamp(26px,3.6vw,34px)}
+.note{margin-top:14px;color:var(--mute);font-size:14px;max-width:46em}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.launch{grid-template-columns:1fr}}
+</style>
+<section class="blk" id="dynamics">
+  <div class="wrap">
+    <h2>Тёплых контактов стало в 1,9 раза больше, горячих заявок вдвое</h2>
+    <p class="sub">Среднее в день по месяцам. Нажмите на столбец, чтобы выбрать период для всей страницы.</p>
+    <div class="grid2">
+      <div class="panel"><h3>Тёплые контакты в день <span id="warmGrow"></span></h3><div id="chartWarm"></div></div>
+      <div class="panel"><h3>Горячие заявки в день <span id="hotGrow"></span></h3><div id="chartHot"></div></div>
+    </div>
+    <div class="launch" id="launchTiles"></div>
+    <p class="note">Пик запуска обычно длится 2 дня. В августе на одну горячую заявку приходится примерно 9,8 нового тёплого контакта.</p>
+  </div>
+</section>
+
+<style>
+.dual{margin-top:24px;display:grid;gap:14px}
+.row-l{font-size:14px;color:var(--mute);margin-bottom:6px}
+.stack{display:flex;height:48px;border-radius:10px;overflow:hidden;gap:3px}
+.stack div{display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;min-width:0}
+.stack .off{background:var(--line);color:var(--ink)}
+.stack .on{background:var(--accent);color:#fff;justify-content:center}
+:root[data-theme="dark"] .stack .on{color:#08201B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stack .on{color:#08201B}}
+.tiles3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media (max-width:760px){.tiles3{grid-template-columns:repeat(2,1fr)}.stack div{padding:0 8px;font-size:12px}}
+</style>
+<section class="blk" id="flow">
+  <div class="wrap">
+    <h2>Две трети контактов приходят за четыре вечерних часа</h2>
+    <p class="sub">Окно с 18:30 до 22:30 занимает 17% суток, а приносит 64% контактов. Каждый час вечера в 8,9 раза плотнее, чем остальные.</p>
+    <div class="dual">
+      <div><div class="row-l">Доля суток</div>
+        <div class="stack"><div class="off" style="flex:20">Остальные 20 ч</div><div class="on" style="flex:4">4 ч</div></div></div>
+      <div><div class="row-l">Доля контактов</div>
+        <div class="stack"><div class="off" style="flex:36">36%</div><div class="on" style="flex:64">64% с 18:30 до 22:30</div></div></div>
+    </div>
+    <div class="tiles3" id="flowTiles"></div>
+  </div>
+</section>
+
+<style>
+.meter{margin-top:14px}
+.meter .top{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.meter .top b{font-size:18px}
+.meter .track{height:12px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.meter .fill{height:100%;border-radius:6px;background:var(--bad);transition:width .3s}
+.meter .fill.a{background:var(--hot)}
+.big{font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05}
+.facts{list-style:none;margin:12px 0 0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.facts li:first-child{border-top:0}
+.facts b{white-space:nowrap}
+.callout{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--info-soft);color:var(--ink);border-left:4px solid var(--info);max-width:52em}
+</style>
+<section class="blk" id="speed">
+  <div class="wrap">
+    <h2>Первый ответ приходит через 8 ч 40 мин</h2>
+    <p class="sub">Это медиана у текущего подрядчика. За 15 минут отвечают только 6% обращений.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Скорость первого касания</h3>
+        <div class="big" style="margin-top:8px">8 ч 40 мин</div>
+        <div class="meter"><div class="top"><span>Ответ за 15 минут</span><b>6%</b></div><div class="track"><div class="fill" style="width:6%"></div></div></div>
+        <div class="meter"><div class="top"><span>Ответ за 3 рабочих часа</span><b>34%</b></div><div class="track"><div class="fill" style="width:34%"></div></div></div>
+        <div class="meter"><div class="top"><span>Сначала отвечает только автоматика</span><b>65%</b></div><div class="track"><div class="fill a" style="width:65%"></div></div></div>
+        <p class="note" style="margin-top:12px">У 65% входящих сообщений человек подключается позже или не подключается.</p>
+      </div>
+      <div class="panel">
+        <h3>Команда подрядчика сейчас</h3>
+        <ul class="facts">
+          <li><span>Менеджеров в штате</span><b>12</b></li>
+          <li><span>В среднем в смене</span><b>9,2</b></li>
+          <li><span>Попыток звонка на менеджера в день</span><b>96</b></li>
+          <li><span>Сообщений на менеджера в день</span><b>118</b></li>
+          <li><span>Телефон, включая гудки</span><b>128 мин в день</b></li>
+          <li><span>Зафиксированная активность</span><b>6,2 ч в день</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>Что это значит.</b> В среднем людей хватает: 9,2 менеджера в смене по 6,2 ч дают около 57 ч активности против 48 ч нужной работы. Но ответ всё равно медленный. Значит, проблема в графике под вечерний поток и в процессе, а не только в числе людей. Своей командой этим можно управлять напрямую.</div>
+  </div>
+</section>
+
+<style>
+.frow{margin-top:14px}
+.frow .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px}
+.frow .top b{font-size:20px}
+.frow .track{height:34px;background:var(--line);border-radius:8px;margin-top:6px;overflow:hidden}
+.frow .fill{height:100%;border-radius:8px;transition:width .35s;background:var(--accent)}
+.frow .fill.hot{background:var(--hot)}
+.frow .conv{font-size:13px;color:var(--mute);margin-top:4px}
+.compare{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:15px}
+.compare.hot{background:var(--hot-soft)}
+</style>
+<section class="blk" id="funnel">
+  <div class="wrap">
+    <h2>Горячая заявка оплачивается в 6 раз чаще тёплого контакта</h2>
+    <p class="sub">На каждые 100 обращений. Переключите тип, чтобы сравнить воронки.</p>
+    <div style="margin-top:18px"><div class="seg" role="group" aria-label="Тип воронки">
+      <button type="button" data-act="funnel" data-v="warm" aria-pressed="true">Тёплые контакты</button>
+      <button type="button" data-act="funnel" data-v="hot" aria-pressed="false">Горячие заявки</button>
+    </div></div>
+    <div class="panel" style="margin-top:16px" id="funnelBody" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.ctl{display:grid;gap:18px}
+.ctl label,.ctl .lab{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ctl .lab output{color:var(--accent);font-weight:700}
+.ctl .seg{display:flex;width:100%}
+.ctl .seg button{flex:1 1 30%;padding:8px 6px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.rng-h{font-size:13px;color:var(--mute);margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.badge.deficit{background:var(--bad-soft);color:var(--bad)}
+.badge.balance{background:var(--ok-soft);color:var(--ok)}
+.badge.reserve{background:var(--info-soft);color:var(--info)}
+.gauge{position:relative;height:16px;background:var(--line);border-radius:8px;margin-top:14px}
+.gauge .f{height:100%;border-radius:8px;transition:width .2s,background .2s}
+.gauge .f.deficit{background:var(--bad)}.gauge .f.balance{background:var(--ok)}.gauge .f.reserve{background:var(--info)}
+.gauge i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.gl{position:relative;height:18px;font-size:12px;color:var(--mute);margin-top:6px}
+.gl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gl span:first-child{transform:none}
+.loadbig{font-size:clamp(30px,5vw,42px);font-weight:700;line-height:1.1;margin-top:12px}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.res3 .tile{padding:12px}
+.res3 .tile .k{min-height:0}
+.res3 .tile .v{font-size:clamp(24px,3.4vw,32px)}
+.eq{margin-top:20px;font-size:13px;color:var(--mute);max-width:52em}
+@media (max-width:760px){.calc{grid-template-columns:1fr}.res3{gap:8px}.res3 .tile{padding:10px}}
+</style>
+<section class="blk" id="calc">
+  <div class="wrap">
+    <h2>Сколько менеджеров нужно: двигайте сценарий</h2>
+    <p class="sub">Нагрузка считается от числа тёплых контактов. При августовском потоке нужно 48 ч работы в день, один менеджер даёт 7 полезных часов за смену.</p>
+    <div class="calc">
+      <div class="panel ctl">
+        <div><div class="lab">День</div>
+          <div class="seg" role="group" aria-label="Сценарий дня">
+            <button type="button" data-act="day" data-v="normal" aria-pressed="true">Обычный</button>
+            <button type="button" data-act="day" data-v="launch" aria-pressed="false">Запуск, средний</button>
+            <button type="button" data-act="day" data-v="peak" aria-pressed="false">Запуск, пик</button>
+          </div>
+          <div class="rng-h" id="dayHint"></div></div>
+        <div><label for="nRange">Менеджеров в смене <output id="nOut">7</output></label>
+          <input type="range" id="nRange" min="1" max="30" step="1" value="7">
+          <div class="rng-h">Сейчас у подрядчика в среднем 9,2 менеджера в смене.</div></div>
+        <div><div class="lab">График сотрудника</div>
+          <div class="seg" role="group" aria-label="График">
+            <button type="button" data-act="sched" data-v="5" aria-pressed="true">5/2, 5 смен в неделю</button>
+            <button type="button" data-act="sched" data-v="6" aria-pressed="false">6/1, 6 смен</button>
+          </div></div>
+        <div><label for="resRange">Резерв на отпуска, болезни и пики <output id="resOut">20%</output></label>
+          <input type="range" id="resRange" min="0" max="40" step="5" value="20">
+          <div class="rng-h">Это настройка модели, в исходных данных резерва нет.</div></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h3>Нагрузка на одного менеджера</h3>
+        <div class="loadbig" id="loadBig"></div>
+        <div style="margin-top:10px" id="badgeWrap"></div>
+        <div class="gauge" id="gauge"></div>
+        <div class="gl" id="gaugeLbl"></div>
+        <div class="res3" id="res3"></div>
+        <p class="rng-h" style="margin-top:12px" id="calcLine"></p>
+      </div>
+    </div>
+    <p class="eq">Формулы: часов работы = 48 × контактов / 176. В смену = часы / 7, с округлением вверх. Штат = в смену × 7 дней / смен в неделю у сотрудника, с округлением вверх. Статус: больше 100% нагрузки — дефицит, 85–100% — баланс, меньше 85% — резерв.</p>
+  </div>
+</section>
+
+<style>
+.foot{padding:32px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.foot ul{margin:8px 0 0;padding-left:20px;max-width:56em}
+.foot li{margin-top:4px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(10,18,16,.6)}
+.dlg{padding:22px;overflow:auto;max-height:calc(100vh - 40px)}
+.dlg h2{font-family:var(--display);font-weight:600;font-size:clamp(20px,4vw,26px);line-height:1.2}
+.dlg h3{font-size:15px;margin-top:20px}
+.dlg ol,.dlg ul{margin:8px 0 0;padding-left:20px}
+.dlg li{margin-top:8px}
+.dlg .x{float:right;margin:-4px -4px 8px 12px;border:1px solid var(--line);background:transparent;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:20px;line-height:1}
+.dlg .staff{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.dlg .caveat{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--bad-soft);font-size:14px}
+.dlg .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <b>Допущения</b>
+    <ul>
+      <li>Данные условные, собраны для тестового задания. Период наблюдения: июнь–август 2026, отдел работает 7 дней в неделю.</li>
+      <li>48 ч работы в день относятся к августовскому потоку. Для других периодов и дней запуска нагрузка считается пропорционально числу тёплых контактов.</li>
+      <li>Резерв по умолчанию 20% и пересчёт на сентябрь заданы как сценарии модели, их нет в исходных данных.</li>
+      <li>Стоимость подрядчика и зарплаты в данных не указаны, поэтому сравнение по деньгам не делалось.</li>
+    </ul>
+  </div>
+</footer>
+</main>
+
+<dialog id="recDlg" aria-labelledby="recTitle"><div class="dlg" id="recBody"></div></dialog>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
